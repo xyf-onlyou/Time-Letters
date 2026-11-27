@@ -7,7 +7,8 @@
   <meta name="description" content="时光信封 · Time Letters —— 一间收藏未说出口的话的私人档案馆。" />
   <link rel="icon" type="image/png" href="icon.png" />
   <link rel="apple-touch-icon" href="icon.png" />
-  <link rel="manifest" href='data:application/manifest+json,{"name":"时光信封","short_name":"信封","start_url":"./","display":"standalone","background_color":"#F7F5F0","theme_color":"#F7F5F0","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}' />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="application-name" content="时光信封" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="时光信封" />
@@ -8674,6 +8675,16 @@ notify pgrst, 'reload schema';
 
       initialize();
     })();
+  </script>
+
+  <script>
+    if ("serviceWorker" in navigator && window.isSecureContext) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(error => {
+          console.warn("[Time Letters] Service worker registration failed.", error);
+        });
+      });
+    }
   </script>
 </body>
 </html>
